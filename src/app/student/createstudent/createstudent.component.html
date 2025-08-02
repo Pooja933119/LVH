@@ -1,0 +1,69 @@
+@if(showLoader){
+  <app-spinner></app-spinner>
+}
+<div class="container">
+  <form [formGroup]="form" (submit)="createStudent()">
+        <fieldset>
+            <legend>User Personal Information</legend>
+            <label for="name">Enter your full name:</label>
+            <input type="text"
+                   id="name"
+                   formControlName="name"
+                   required /><br>
+
+            <label for="email">Enter your email:</label>
+            <input type="email"
+                   id="email"
+                   formControlName="email"
+                   required /><br>
+
+            <label for="city">Enter your City:</label>
+            <select id="citys" formControlName="citys">
+              <option *ngFor="let c of citys" [ngValue]="c">{{ c }}</option>
+            </select><br>
+
+          <label for="country">Confirm your Country:</label>
+            <input type="text"
+                   id="country"
+                   formControlName="country"
+                   value="India"
+
+                   required /><br>
+
+            <label>Enter gender:</label>
+            <div class="gender-group">
+                <input type="radio" formControlName="gender" value="male" id="male" required />
+                <label for="male">Male</label>
+                <input type="radio" formControlName="gender" value="female" id="female" />
+                <label for="female">Female</label>
+                <input type="radio" formControlName="gender" value="others" id="others" />
+                <label for="others">Others</label>
+            </div><br>
+
+            <label for="dob">Enter your Date of Birth:</label>
+            <input type="date" id="dob" formControlName="dob" required /><br>
+
+            <label for="address">Enter your Address:</label>
+            <textarea id="address" formControlName="address" required></textarea><br><br>
+<!--
+            <label for="image">Enter your Photo:</label> -->
+             <div>
+                 <button (click)="filepicker.click()">Pick Image</button>
+                 <input style="display: none;" type="file"
+                  #filepicker (change)="onImagePicked($event)">
+                   @if(imagePreview !== '' && imagePreview && form.get('image').valid) {
+                     <div class="image-preview">
+                        <img [src]="imagePreview" [alt]="form.value.name">
+                     </div>
+                  }@else{
+                    <div class="image-preview">
+                        <img [src]="form.value.image" [alt]="form.value.name">
+                    </div>
+                  }
+
+            </div><br>
+            <input type="submit" class="btn btn-danger" (click)="closeDialog()" value="Submit" />
+            <input type="submit" class="btn btn-danger" (click)="closeDialog()" value="Cancel" />
+        </fieldset>
+    </form>
+</div>

@@ -1,0 +1,61 @@
+ @if(showSpinner){
+  <app-spinner></app-spinner>
+ }
+ <div class="row g-0 text-center mt-0">
+  <div class="col-sm-6 col-md-8" role="search">
+      <form class="d-flex" role="search">
+        <input class="form-control me-2"
+               type="search"
+               placeholder="Search Student Name"
+               aria-label="Search"
+                name="search"
+                [(ngModel)]="searchStudent"/>
+      </form>
+</div>
+  <div class="col-6 col-md-4">
+    <button class="btn btn-danger" (click)="openCreateStudentDialog()">Create Student</button>
+  </div>
+</div>
+<table class="table table-danger">
+ <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">City</th>
+      <th scope="col">Country</th>
+      <th scope="col">Gender</th>
+      <th scope="col">Dob</th>
+      <th scope="col">Address</th>
+      <th scope="col">Image</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+     @for (student of students; track student.id) {
+      @if(searchStudent === '' || student.name.toLowerCase().includes(searchStudent)){
+       <tr>
+        <th scope="row">{{student.id}}</th>
+        <td>{{student.name}}</td>
+        <td>{{student.email}}</td>
+        <td>{{student.citys}}</td>
+        <td>{{student.country}}</td>
+        <td>{{student.gender}}</td>
+        <td>{{student.dob}}</td>
+        <td>{{student.address}}</td>
+        <td>
+           <div class="student-image">
+              <img [src]="student.image" [alt]="student.name">
+           </div>
+        </td>
+        <td>
+          <button (click)="onEditStudent(student.id)">Edit</button>
+          <button (click)="onDeleteStudent(student.id)">Delete</button>
+          <button (click)="onDetailStudent(student.id)">Detail</button>
+        </td>
+      </tr>
+      }
+     }
+  </tbody>
+</table>
+
