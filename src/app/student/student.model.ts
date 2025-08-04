@@ -8,4 +8,5 @@ export class Student{
   dob:string;
   address:string;
   image:string;
+  creator:string;
 }

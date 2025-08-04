@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 exports.registerTeacher = (req,res,next)=>{
     const url = req.protocol + '://' + req.get('host');
     bcrypt.hash(req.body.password,10).then(hash=>{
-      const registerTeacher = new TeacherRegister({
+      const registerTeacher = new TecherRegister({
             name: req.body.name,
             email: req.body.email,
             password: hash,
@@ -17,7 +17,7 @@ exports.registerTeacher = (req,res,next)=>{
         });
           registerTeacher.save().then(teacherRegAuth=>{
             res.status(201).json({
-                message:'Post Added Successfully',
+                message:'Teacher Added Successfully',
                 ...teacherRegAuth,
                 id:teacherRegAuth._id
             })
@@ -34,7 +34,6 @@ exports.loginTeacher = (req,res,next)=>{
     let fechedUser;
     TeacherRegister.findOne({email:req.body.email})
     .then(teacher=>{
-        console.log(teacher.image);
         if(!teacher){
            return res.status(401).json({
                message:'Please Register First Then Login!!'
@@ -45,23 +44,22 @@ exports.loginTeacher = (req,res,next)=>{
       }).then(result=>{
          console.log(result);
          if(!result){
-            res.status(401).json({
+           return res.status(401).json({
               message:'Invalid Email and Password!!'
           })
          }
          const token = jwt.sign({email:this.fechedUser.email,
-          userId:this.fechedUser._id},
+          teacherId:this.fechedUser._id},
           'secret_this_should_be_longer',
            {expiresIn:'1h'}
          );
          res.status(200).json({
              token:token,
              expiresIn:3600,
-             userId:this.fechedUser._id,
+             teacherId:this.fechedUser._id,
              image:this.fechedUser.image
          })
       }).catch(error=>{
-         console.log(error);
          return res.status(401).json({
             message:'Invalid Email and Password!!'
          })

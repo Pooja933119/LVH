@@ -1,20 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 import { mimeType } from '../mime-type.validator';
+import { SpinnerComponent } from '../../util/spinner/spinner.component';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,SpinnerComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })
-export class RegisterComponent implements OnInit{
+export class RegisterComponent implements OnInit, OnDestroy{
     form:FormGroup;
     imagePreview:string |  ArrayBuffer;
-
+    showLoader = false;
+    authStatusSubscribe:Subscription;
     constructor(private router:Router,private authService:AuthService){}
 
     ngOnInit(): void {
@@ -27,6 +30,10 @@ export class RegisterComponent implements OnInit{
         dob : new FormControl(null,{validators:[Validators.required]}),
         address : new FormControl(null,{validators:[Validators.required]}),
         image: new FormControl(null,{validators:[Validators.required],asyncValidators:[mimeType]})
+      });
+      this.authStatusSubscribe = this.authService.getAuthStatusListener()
+      .subscribe(authStatus=>{
+          this.showLoader = false;
       })
     }
 
@@ -45,12 +52,15 @@ export class RegisterComponent implements OnInit{
        if(this.form.invalid){
         return
        }
-       console.log(this.form.value);
-       this.router.navigateByUrl('/login');
+      this.showLoader = true;
        this.authService.registerTeacher(this.form.value.name,
         this.form.value.email,this.form.value.password,
         this.form.value.confirmPassword,this.form.value.gender,
         this.form.value.dob,this.form.value.address,this.form.value.image
        )
+    }
+
+    ngOnDestroy(): void {
+      this.authStatusSubscribe.unsubscribe();
     }
 }

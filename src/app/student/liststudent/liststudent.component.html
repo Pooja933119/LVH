@@ -13,7 +13,9 @@
       </form>
 </div>
   <div class="col-6 col-md-4">
-    <button class="btn btn-danger" (click)="openCreateStudentDialog()">Create Student</button>
+    @if (userIsAuthenticated) {
+      <button class="btn btn-danger" (click)="openCreateStudentDialog()">Create Student</button>
+    }
   </div>
 </div>
 <table class="table table-danger">
@@ -49,13 +51,22 @@
            </div>
         </td>
         <td>
-          <button (click)="onEditStudent(student.id)">Edit</button>
-          <button (click)="onDeleteStudent(student.id)">Delete</button>
-          <button (click)="onDetailStudent(student.id)">Detail</button>
+          @if(userIsAuthenticated && teacherId == student.creator){
+            <button (click)="onEditStudent(student.id)">Edit</button>
+            <button (click)="onDeleteStudent(student.id)">Delete</button>
+            <button (click)="onDetailStudent(student.id)">Detail</button>
+          }
         </td>
       </tr>
       }
      }
   </tbody>
 </table>
+
+<mat-paginator [length]="totalStudents"
+              [pageSize]="postsPerPage"
+              [pageSizeOptions]="pageSizeOptions"
+              (page)="onChangePage($event)"
+              aria-label="Select page">
+</mat-paginator>
 

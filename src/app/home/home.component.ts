@@ -8,7 +8,7 @@ import { HeaderComponent } from '../header/header.component';
   standalone: true,
   imports: [SpinnerComponent,HeaderComponent],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrl: './home.component.scss'
 })
 export class HomeComponent {
 

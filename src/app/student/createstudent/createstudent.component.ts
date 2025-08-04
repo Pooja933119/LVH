@@ -49,7 +49,7 @@ export class CreatestudentComponent implements OnInit{
           address : new FormControl(null,{validators:[Validators.required]}),
           image: new FormControl(null,{validators:[Validators.required],asyncValidators:[mimeType]})
       })
-       if(this.studentData.studId){
+       if(this.studentData?.studId){
           this.mode = 'edit';
           this.studentService.getStudent(this.studentData.studId)
           .subscribe(studData=>{
@@ -62,7 +62,8 @@ export class CreatestudentComponent implements OnInit{
                 gender: studData.gender,
                 dob: studData.dob,
                 address: studData.address,
-                image: studData.image
+                image: studData.image,
+                creator:studData.creator
               };
               console.log(this.student.image);
               this.form.patchValue({
@@ -78,7 +79,7 @@ export class CreatestudentComponent implements OnInit{
           })
 
        }else{
-          this.mode = 'create',
+          this.mode = 'create';
           this.studentData.studId = null;
        }
     }

@@ -8,7 +8,8 @@ const StudentSchema = mongoose.Schema({
     gender:{type:String,required:true},
     dob : {type:String,required:true},
     address : {type:String,required:true},
-    image : {type:Object,required:true}
+    image : {type:Object,required:true},
+    creator:{type:mongoose.Schema.Types.ObjectId,ref:'TecherRegister',require:true}
 })
 
 

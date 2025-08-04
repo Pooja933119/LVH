@@ -51,6 +51,9 @@
                  <button (click)="filepicker.click()">Pick Image</button>
                  <input style="display: none;" type="file"
                   #filepicker (change)="onImagePicked($event)">
+                  @if (!imagePreview) {
+                      <img [src]="'../../assets/teacher.png'" alt="">
+                   }
                    @if(imagePreview !== '' && imagePreview && form.get('image').valid) {
                      <div class="image-preview">
                         <img [src]="imagePreview" [alt]="form.value.name">

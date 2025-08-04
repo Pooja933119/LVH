@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CreatestudentComponent } from './createstudent/createstudent.component';
 import { ListstudentComponent } from './liststudent/liststudent.component';
+import { Subscription } from 'rxjs';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-student',
@@ -9,6 +11,9 @@ import { ListstudentComponent } from './liststudent/liststudent.component';
   templateUrl: './student.component.html',
   styleUrl: './student.component.css'
 })
-export class StudentComponent {
+export class StudentComponent{
+
+
+
 
 }

@@ -12,3 +12,15 @@ export class TeacherLogin{
   email:string;
   password:string;
 }
+
+export class Teacher{
+   constructor(public email:string,public id:string,private _token:string,private _expireIn:Date){
+
+   }
+   get token(){
+    if(!this._expireIn || this._expireIn < new Date()){
+       return null;
+    }
+      return this._token;
+   }
+}

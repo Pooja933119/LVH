@@ -14,7 +14,7 @@ import { StudentComponent } from "./student.component";
 export class StudentService {
   students:Student[] = [];
   studId:string;
-  updatedStudent = new Subject<{students:Student[]}>();
+  updatedStudent = new Subject<{students:Student[],studentCount:number}>();
   constructor(private http:HttpClient,private router:Router){}
 
    createStudent(name:string,email:string,citys:string,country:string,
@@ -34,17 +34,19 @@ export class StudentService {
       .subscribe(responseData=>{
             console.log(responseData);
              this.router.navigateByUrl('/student/listStudent')
-             this.getStudents();
+
         },error=>{
 
         })
     }
 
-    getStudents(){
-      this.http.get<{message:string,students:any}>
-      ('http://localhost:3000/api/studentData/students')
+    getStudents(postPerPage:number,currentPage:number){
+      const queryParams = `?pageSize=${postPerPage}&page=${currentPage}`;
+
+      this.http.get<{message:string,students:any,maxStudents:number}>
+      ('http://localhost:3000/api/studentData/students' + queryParams)
       .pipe(map(studentData=>{
-          console.log(studentData.students);
+          console.log(studentData);
           return { students:studentData.students.map(student=>{
               return {
                  id:student._id,
@@ -55,16 +57,20 @@ export class StudentService {
                  gender:student.gender,
                  dob:student.dob,
                  address:student.address,
-                 image:student.image
+                 image:student.image,
+                 creator:student.creator
               }
-          })
+
+          }),
+         maxStudents:studentData.maxStudents
        }
       })).subscribe(studentsData=>{
               console.log(studentsData)
               this.studId = studentsData.students.id;
               this.students = studentsData.students;
               this.updatedStudent.next({
-                students: [...this.students]
+                students: [...this.students],
+                studentCount:studentsData.maxStudents
               })
       })
     }
@@ -90,7 +96,8 @@ export class StudentService {
         gender:string,
         dob:string,
         address:string,
-        image:string
+        image:string,
+        creator:string
        }>
        ('http://localhost:3000/api/studentData/students/'+id)
     }
@@ -119,14 +126,15 @@ export class StudentService {
             gender:gender,
             dob:dob,
             address:address,
-            image:image
+            image:image,
+            creator:null
           }
         }
         this.http.put('http://localhost:3000/api/studentData/students/'+id,studentData)
           .subscribe(response=>{
             console.log(response);
             this.router.navigateByUrl('/student/listStudent');
-            this.getStudents();
+
         })
     }
 }
